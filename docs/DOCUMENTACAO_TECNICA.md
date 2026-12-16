@@ -3,6 +3,7 @@
 Trabalho final da disciplina Dispositivos Móveis, do Curso de Análise e Desenvolvimento de Sistemas - IFPI Teresina Central.
 
 **Equipe:** Eli Ruan dos Santos Carvalho e Carlos Eduardo Coutinho.
+**Repositório GitHub:** https://github.com/eliruancarvalho/trabalho-final-app-eventos-disp-moveis-ifpi
 
 Este documento descreve a arquitetura, os dados, as integrações, a segurança, os testes e as decisões de projeto do **PorAi**. Os diagramas usam [Mermaid](https://mermaid.js.org/) e são renderizados automaticamente no GitHub, GitLab e na maioria dos editores Markdown.
 
