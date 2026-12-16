@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "517811365062",
+    "project_id": "eventos-app-pdm",
+    "storage_bucket": "eventos-app-pdm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:517811365062:android:0dd411fd5060aa4d0523c7",
+        "android_client_info": {
+          "package_name": "com.pdm.eventos_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "517811365062-t9b0c0vcg5jqhs4ukjm0m5qoagnis3ig.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pdm.eventos_app",
+            "certificate_hash": "fd445a0aa52064c9e59505f7f367b9efd4555aa7"
+          }
+        },
+        {
+          "client_id": "517811365062-s7c1na0opi9q256fafcuqaac2thb347f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4LKrwiPCL5_hXBMpUEFTNTHZkilAsOxQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "517811365062-s7c1na0opi9q256fafcuqaac2thb347f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

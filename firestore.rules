@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Funções auxiliares de autenticação e validação
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function ehProprietario(uid) {
+      return estaAutenticado() && request.auth.uid == uid;
+    }
+
+    function usuarioValido(data, userId) {
+      return data.keys().hasOnly(['uid', 'nome', 'email', 'fotoUrl'])
+        && data.uid == userId
+        && data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 120
+        && data.email is string && data.email.size() <= 200
+        && (data.fotoUrl == null || (data.fotoUrl is string && data.fotoUrl.size() <= 500));
+    }
+
+    function eventoValido(data) {
+      return data.keys().hasOnly([
+          'titulo',
+          'descricao',
+          'dataHora',
+          'endereco',
+          'latitude',
+          'longitude',
+          'criadorId',
+          'criadorNome',
+          'criadoEm'
+        ])
+        && data.titulo is string && data.titulo.size() >= 1 && data.titulo.size() <= 150
+        && data.descricao is string && data.descricao.size() >= 1 && data.descricao.size() <= 2000
+        && data.endereco is string && data.endereco.size() >= 1 && data.endereco.size() <= 300
+        && data.criadorNome is string && data.criadorNome.size() >= 1 && data.criadorNome.size() <= 120
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && data.dataHora is timestamp
+        && data.criadoEm is timestamp;
+    }
+
+    // Coleção de usuários: cada usuário lê e edita apenas o próprio perfil
+    match /usuarios/{userId} {
+      allow read: if ehProprietario(userId);
+      allow create, update: if ehProprietario(userId)
+        && usuarioValido(request.resource.data, userId);
+      allow delete: if false;
+    }
+
+    // Coleção de eventos:
+    // - Qualquer usuário autenticado pode visualizar e criar eventos
+    // - Apenas o criador do evento pode editar ou excluir
+    match /eventos/{eventoId} {
+      allow read: if estaAutenticado();
+
+      allow create: if estaAutenticado()
+        && request.resource.data.criadorId == request.auth.uid
+        && eventoValido(request.resource.data);
+
+      allow update: if ehProprietario(resource.data.criadorId)
+        && request.resource.data.criadorId == resource.data.criadorId
+        && request.resource.data.criadoEm == resource.data.criadoEm
+        && eventoValido(request.resource.data);
+
+      allow delete: if ehProprietario(resource.data.criadorId);
+    }
+
+    // Bloqueia acesso a qualquer outra coleção não declarada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
